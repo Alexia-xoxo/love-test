@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>情侶戀愛三觀互測</title>
+<style>
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  background: linear-gradient(135deg, #FFF7F5, #F0FBFA);
+  padding: 20px;
+}
+.container {
+  max-width: 720px;
+  margin: auto;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+h1 {
+  text-align: center;
+  color: #ff6f91;
+}
+h2 {
+  color: #4d96ff;
+}
+.question {
+  margin-bottom: 18px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+}
+.result {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>💑 三觀互測</h1>
+
+<h2>👤 A 的答案</h2>
+<div id="A"></div>
+
+<h2>👤 B 的答案</h2>
+<div id="B"></div>
+
+<button onclick="calc()">查看結果</button>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+  "戀愛中你最重視？",
+  "吵架時你的處理方式？",
+  "你能接受遠距離戀愛嗎？",
+  "戀愛需要妥協嗎？",
+  "你對未來的看法？"
+];
+
+function render(id) {
+  const box = document.getElementById(id);
+  questions.forEach((q,i)=>{
+    box.innerHTML += `
+    <div class="question">
+      <p>${q}</p>
+      <label><input type="radio" name="${id}${i}" value="3"> A</label>
+      <label><input type="radio" name="${id}${i}" value="2"> B</label>
+      <label><input type="radio" name="${id}${i}" value="1"> C</label>
+    </div>`;
+  });
+}
+
+render("A");
+render("B");
+
+function calc(){
+  let a=0,b=0;
+  for(let i=0;i<5;i++){
+    a+=parseInt(document.querySelector(`input[name=A${i}]:checked`)?.value||0);
+    b+=parseInt(document.querySelector(`input[name=B${i}]:checked`)?.value||0);
+  }
+  if(a===0||b===0){alert("請兩個人都填完");return;}
+
+  const diff=Math.abs(a-b);
+  let msg="";
+  if(diff<=3) msg="💗 超合拍情侶";
+  else if(diff<=6) msg="💛 需要溝通磨合";
+  else msg="⚠️ 三觀差異偏大";
+
+  document.getElementById("result").innerHTML=
+  `A 分數：${a}<br>B 分數：${b}<br>差距：${diff}<br><strong>${msg}</strong>`;
+}
+</script>
+</body>
+</html>

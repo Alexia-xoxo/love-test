@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>戀愛心理測驗</title>
+<style>
+body {
+  background: #fff7f5;
+  font-family: "Noto Sans TC", sans-serif;
+  padding: 20px;
+}
+.card {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+h1 {
+  text-align: center;
+  color: #ff6f91;
+}
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: #b5eaea;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+}
+.result {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h1>💗 戀愛心理測驗</h1>
+
+<p>戀愛中你比較像？</p>
+<label><input type="radio" name="q" value="3"> 全心投入型</label><br>
+<label><input type="radio" name="q" value="2"> 理性觀察型</label><br>
+<label><input type="radio" name="q" value="1"> 自由獨立型</label>
+
+<button onclick="go()">看結果</button>
+<div class="result" id="r"></div>
+</div>
+
+<script>
+function go(){
+  const v=document.querySelector("input[name=q]:checked")?.value;
+  if(!v){alert("請選一個");return;}
+  let text="";
+  if(v==3) text="🔥 熱情依附型：愛得深、投入快";
+  if(v==2) text="⚖️ 理性平衡型：重視溝通與安全感";
+  if(v==1) text="🕊️ 獨立成熟型：愛情與自我並重";
+  document.getElementById("r").innerHTML=text;
+}
+</script>
+</body>
+</html>
